@@ -1,0 +1,248 @@
+/* ============================================================
+   MARS ROVER: SAMPLE HUNT — Style Sheet
+   ============================================================ */
+
+/* ---- Reset & Base ----------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0a0c18;
+  color: #e8e8f0;
+  user-select: none;
+}
+
+/* ---- Game Container --------------------------------------- */
+#game-container {
+  position: relative;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Canvas ----------------------------------------------- */
+#game-canvas {
+  display: block;
+  width: 100%; height: 100%;
+  position: absolute; inset: 0;
+}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+  z-index: 10;
+  gap: 8px;
+}
+
+.hud-left, .hud-right {
+  display: flex; align-items: center; gap: 8px;
+  pointer-events: auto;
+}
+.hud-centre {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #ffcc88;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.hud-pill {
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+#health { color: #ff6b6b; }
+#timer  { color: #ffdd57; }
+
+.hud-btn {
+  pointer-events: auto;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.hud-btn:hover { background: rgba(80,80,80,0.75); }
+
+/* ============================================================
+   Screens
+   ============================================================ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+  background: rgba(5, 8, 20, 0.82);
+  backdrop-filter: blur(4px);
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---- Card -------------------------------------------------- */
+.screen-card {
+  background: linear-gradient(145deg, rgba(20,25,50,0.95), rgba(10,12,30,0.98));
+  border: 1px solid rgba(100,120,255,0.25);
+  border-radius: 18px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 8px 60px rgba(0,0,80,0.5), 0 0 0 1px rgba(100,120,255,0.1);
+  animation: cardIn 0.3s ease;
+}
+.screen-card.wide { max-width: 720px; }
+
+@keyframes cardIn {
+  from { transform: scale(0.94) translateY(12px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);       opacity: 1; }
+}
+
+/* ---- Logo -------------------------------------------------- */
+.game-logo { margin-bottom: 32px; }
+.logo-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #ff7043;
+  text-shadow: 0 0 20px rgba(255,100,50,0.6), 0 2px 4px rgba(0,0,0,0.6);
+}
+.logo-sub {
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 8px;
+  color: #90caf9;
+  margin-top: 4px;
+  text-shadow: 0 0 12px rgba(100,180,255,0.4);
+}
+
+/* ---- Buttons ----------------------------------------------- */
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.btn-primary, .btn-secondary, .btn-danger {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+.btn-primary:hover, .btn-secondary:hover, .btn-danger:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+.btn-primary:active, .btn-secondary:active, .btn-danger:active {
+  transform: translateY(0);
+}
+
+.btn-primary   { background: linear-gradient(135deg, #2e7d32, #43a047); color: #fff; }
+.btn-secondary { background: rgba(255,255,255,0.1); color: #c8d6ea; border: 1px solid rgba(255,255,255,0.15); }
+.btn-danger    { background: linear-gradient(135deg, #b71c1c, #c62828); color: #fff; }
+
+/* ---- High Score ------------------------------------------- */
+.hi-score-block {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #ffd54f;
+  opacity: 0.75;
+}
+
+/* ---- Pause ------------------------------------------------- */
+.pause-info { color: #90a4ae; font-size: 14px; margin-bottom: 24px; }
+
+/* ---- Result screens --------------------------------------- */
+.result-icon { font-size: 3.5rem; margin-bottom: 10px; }
+.result-reason { color: #ef9a9a; font-size: 14px; margin: 8px 0; }
+.result-score { font-size: 1.5rem; color: #fff176; font-weight: 700; margin: 10px 0; }
+.new-record { color: #69f0ae; font-size: 1rem; font-weight: 600; margin-top: 6px; }
+.hidden { display: none !important; }
+
+/* ---- Instructions ----------------------------------------- */
+.instructions-grid {
+  display: flex;
+  gap: 32px;
+  text-align: left;
+  margin: 20px 0 28px;
+}
+.inst-col { flex: 1; }
+.inst-col h3 { font-size: 14px; letter-spacing: 1px; color: #90caf9; margin-bottom: 10px; text-transform: uppercase; }
+
+.key-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.key-table td { padding: 5px 8px; vertical-align: middle; }
+.key-table td:first-child { text-align: right; white-space: nowrap; }
+.key-table td:last-child { color: #cfd8dc; padding-left: 12px; }
+
+kbd {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: monospace;
+  color: #fff;
+}
+
+.inst-list { list-style: none; font-size: 13px; color: #cfd8dc; }
+.inst-list li { margin-bottom: 10px; line-height: 1.5; }
+
+/* ---- Responsive ------------------------------------------- */
+@media (max-width: 760px) {
+  #hud {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .hud-centre {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 11px;
+  }
+  .hud-pill {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .screen-card { padding: 28px 22px; }
+  .instructions-grid { flex-direction: column; }
+  .logo-title { font-size: 1.8rem; }
+}

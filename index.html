@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARS ROVER: SAMPLE HUNT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+
+  <!-- ═══ CANVAS ═══════════════════════════════════════════════════ -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ═══ HUD ══════════════════════════════════════════════════════ -->
+  <div id="hud">
+    <div class="hud-left">
+      <span class="hud-pill" id="level">LVL 1</span>
+      <span class="hud-pill" id="samples">🧪 0 / 2</span>
+    </div>
+    <div class="hud-centre" id="objective-bar"></div>
+    <div class="hud-right">
+      <span class="hud-pill" id="score">⭐ 0</span>
+      <span class="hud-pill" id="timer">⏱ 120</span>
+      <span class="hud-pill" id="health">❤️ 100</span>
+      <button class="hud-btn" id="pause-btn" title="Pause (Esc)">⏸</button>
+      <button class="hud-btn" id="mute-btn" title="Toggle Sound">🔊</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREENS ══════════════════════════════════════════════════ -->
+
+  <!-- MAIN MENU -->
+  <div id="screen-menu" class="screen active">
+    <div class="screen-card">
+      <div class="game-logo">
+        <div class="logo-title">MARS ROVER</div>
+        <div class="logo-sub">SAMPLE HUNT</div>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn-primary" id="btn-start">🚀 Start Mission</button>
+        <button class="btn-secondary" id="btn-instructions">📋 Instructions</button>
+      </div>
+      <div class="hi-score-block" id="hi-score-display">Best Score: 0</div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div id="screen-instructions" class="screen">
+    <div class="screen-card wide">
+      <h2>🛸 Mission Briefing</h2>
+      <div class="instructions-grid">
+        <div class="inst-col">
+          <h3>Controls</h3>
+          <table class="key-table">
+            <tr><td><kbd>W</kbd> / <kbd>↑</kbd></td><td>Accelerate</td></tr>
+            <tr><td><kbd>S</kbd> / <kbd>↓</kbd></td><td>Reverse</td></tr>
+            <tr><td><kbd>A</kbd> / <kbd>←</kbd></td><td>Turn Left</td></tr>
+            <tr><td><kbd>D</kbd> / <kbd>→</kbd></td><td>Turn Right</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Collect Sample</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Pause / Resume</td></tr>
+          </table>
+        </div>
+        <div class="inst-col">
+          <h3>Mission Rules</h3>
+          <ul class="inst-list">
+            <li>🟢 Drive near a glowing <strong>green sample</strong> and press <kbd>Space</kbd> to collect it.</li>
+            <li>🔴 Avoid <strong>red rocks</strong> — hitting them drains health.</li>
+            <li>⚡ <strong>Level 2</strong> adds moving hazards — dodge them!</li>
+            <li>⏱ Collect all samples <strong>before the timer runs out</strong>.</li>
+            <li>❤️ Reaching <strong>0 health</strong> ends the mission.</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn-secondary" id="btn-back">← Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="screen-pause" class="screen">
+    <div class="screen-card">
+      <h2>⏸ Paused</h2>
+      <p class="pause-info">Mission suspended. Mars awaits…</p>
+      <div class="menu-buttons">
+        <button class="btn-primary" id="btn-resume">▶ Resume</button>
+        <button class="btn-secondary" id="btn-restart">↺ Restart Level</button>
+        <button class="btn-danger" id="btn-mainmenu">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="screen-gameover" class="screen">
+    <div class="screen-card">
+      <div class="result-icon">💀</div>
+      <h2>Mission Failed</h2>
+      <p id="gameover-reason" class="result-reason"></p>
+      <p id="final-score-lose" class="result-score"></p>
+      <div class="menu-buttons">
+        <button class="btn-primary" id="btn-retry">↺ Retry Mission</button>
+        <button class="btn-secondary" id="btn-mainmenu-lose">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY -->
+  <div id="screen-victory" class="screen">
+    <div class="screen-card">
+      <div class="result-icon">🏆</div>
+      <h2 id="victory-title">Level Complete!</h2>
+      <p id="final-score-win" class="result-score"></p>
+      <p id="new-record" class="new-record hidden">🌟 New High Score!</p>
+      <div class="menu-buttons">
+        <button class="btn-primary" id="btn-next">▶ Next Level</button>
+        <button class="btn-secondary" id="btn-mainmenu-win">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /game-container -->
+
+<script src="game.js"></script>
+</body>
+</html>
